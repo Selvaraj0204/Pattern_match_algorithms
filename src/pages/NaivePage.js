@@ -8,10 +8,12 @@ export default function NaivePatternVisualizer() {
   const [steps, setSteps] = useState([]);
   const [stepIndex, setStepIndex] = useState(-1);
 
+  const [showPopup, setShowPopup] = useState(false);
+  const [foundIndex, setFoundIndex] = useState(null);
+
   function generateSteps() {
 
     let s = [];
-
     let pos = 0;
 
     while (pos <= text.length - pattern.length) {
@@ -59,6 +61,13 @@ export default function NaivePatternVisualizer() {
   function next() {
 
     if (stepIndex < steps.length - 1) {
+
+      const nextStep = steps[stepIndex + 1];
+
+      if (nextStep.found) {
+        setFoundIndex(nextStep.pos);
+        setShowPopup(true);
+      }
 
       setStepIndex(stepIndex + 1);
 
@@ -120,6 +129,12 @@ export default function NaivePatternVisualizer() {
 
         </div>
 
+        {/* STEP MESSAGE */}
+
+        <div style={styles.message}>
+          {step.message || "Press Start"}
+        </div>
+
         {/* TEXT */}
 
         <div style={styles.label}>Text</div>
@@ -130,10 +145,14 @@ export default function NaivePatternVisualizer() {
 
             let color = "#334155";
 
+            // highlight window
+            if (i >= step.pos && i < step.pos + pattern.length) {
+              color = "#1e40af";
+            }
+
+            // comparison highlight
             if (i === step.pos + step.j) {
-
               color = step.match ? "#22c55e" : "#ef4444";
-
             }
 
             return (
@@ -156,12 +175,10 @@ export default function NaivePatternVisualizer() {
 
           {pattern.split("").map((c, i) => {
 
-            let color = "#1e40af";
+            let color = "#2563eb";
 
             if (i === step.j) {
-
               color = step.match ? "#22c55e" : "#ef4444";
-
             }
 
             return (
@@ -176,13 +193,34 @@ export default function NaivePatternVisualizer() {
 
         </div>
 
-        <div style={styles.message}>
+      </div>
 
-          {step.message || "Press Start"}
+      {/* POPUP */}
+
+      {showPopup && (
+
+        <div style={styles.overlay}>
+
+          <div style={styles.popup}>
+
+            <h2>Pattern Found 🎉</h2>
+
+            <p>
+              Pattern found at index <b>{foundIndex}</b>
+            </p>
+
+            <button
+              style={styles.popupBtn}
+              onClick={() => setShowPopup(false)}
+            >
+              Continue
+            </button>
+
+          </div>
 
         </div>
 
-      </div>
+      )}
 
     </div>
 
@@ -232,7 +270,7 @@ const styles = {
 
   buttonRow: {
     textAlign: "center",
-    marginBottom: "30px"
+    marginBottom: "15px"
   },
 
   startBtn: {
@@ -254,7 +292,7 @@ const styles = {
   },
 
   label: {
-    marginTop: "10px",
+    marginTop: "15px",
     marginBottom: "10px",
     fontSize: "18px"
   },
@@ -279,13 +317,42 @@ const styles = {
   },
 
   message: {
-    marginTop: "20px",
-    padding: "15px",
-    background: "#0f172a",
+    padding: "12px",
+    background: "#020617",
     borderRadius: "8px",
     textAlign: "center",
     fontSize: "18px",
-    border: "1px solid #334155"
+    marginBottom: "20px"
+  },
+
+  overlay: {
+    position: "fixed",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    background: "rgba(0,0,0,0.7)",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  },
+
+  popup: {
+    background: "#1e293b",
+    padding: "30px",
+    borderRadius: "12px",
+    textAlign: "center",
+    width: "300px",
+    color: "white"
+  },
+
+  popupBtn: {
+    marginTop: "15px",
+    padding: "10px 20px",
+    background: "#22c55e",
+    border: "none",
+    borderRadius: "6px",
+    cursor: "pointer"
   }
 
 };
