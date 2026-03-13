@@ -1,79 +1,109 @@
-import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
+import { BrowserRouter, Routes, Route, NavLink, useLocation } from "react-router-dom";
 import NaivePage from "./pages/NaivePage";
 import RabinPage from "./pages/RabinPage";
 import KmpPage from "./pages/KmpPage";
+import BoyerMoorePage from "./pages/BoyerMoorePage";
+import ManacherPage from "./pages/ManacherPage";
 
-export default function App() {
+function Layout(){
+
+  const location = useLocation();
+
+  const title =
+    location.pathname === "/manacher"
+      ? "Longest Palindromic Substring Visualizer"
+      : "Pattern Matching Visualizer";
 
   return (
 
-    <BrowserRouter>
+    <div style={styles.page}>
 
-      <div style={styles.page}>
+      <header style={styles.header}>
 
-        {/* HEADER */}
-
-        <div style={styles.header}>
+        <div style={styles.headerContent}>
 
           <h1 style={styles.title}>
-            Pattern Matching Algorithm Visualizer
+            {title}
           </h1>
 
-          <p style={styles.subtitle}>
-            Interactive Visualization of String Searching Algorithms
-          </p>
+          <nav style={styles.navBar}>
+
+            <NavLink
+              to="/"
+              style={({isActive}) =>
+                isActive ? {...styles.navButton,...styles.active} : styles.navButton
+              }>
+              Naive
+            </NavLink>
+
+            <NavLink
+              to="/rabin"
+              style={({isActive}) =>
+                isActive ? {...styles.navButton,...styles.active} : styles.navButton
+              }>
+              Rabin-Karp
+            </NavLink>
+
+            <NavLink
+              to="/kmp"
+              style={({isActive}) =>
+                isActive ? {...styles.navButton,...styles.active} : styles.navButton
+              }>
+              KMP
+            </NavLink>
+
+            <NavLink
+              to="/boyer-moore"
+              style={({isActive}) =>
+                isActive ? {...styles.navButton,...styles.active} : styles.navButton
+              }>
+              Boyer-Moore
+            </NavLink>
+
+            <NavLink
+              to="/manacher"
+              style={({isActive}) =>
+                isActive ? {...styles.navButton,...styles.active} : styles.navButton
+              }>
+              Manacher
+            </NavLink>
+
+          </nav>
 
         </div>
 
-        {/* NAVIGATION */}
+      </header>
 
-        <div style={styles.navBar}>
+      <main style={styles.main}>
 
-          <NavLink
-            to="/"
-            style={({ isActive }) =>
-              isActive ? { ...styles.navButton, ...styles.active } : styles.navButton
-            }
-          >
-            Naive Search
-          </NavLink>
-
-          <NavLink
-            to="/rabin"
-            style={({ isActive }) =>
-              isActive ? { ...styles.navButton, ...styles.active } : styles.navButton
-            }
-          >
-            Rabin-Karp
-          </NavLink>
-
-          <NavLink
-            to="/kmp"
-            style={({ isActive }) =>
-              isActive ? { ...styles.navButton, ...styles.active } : styles.navButton
-            }
-          >
-            KMP Algorithm
-          </NavLink>
-
-        </div>
-
-        {/* CONTENT */}
-
-        <div style={styles.content}>
+        <div style={styles.visualizerContainer}>
 
           <Routes>
 
             <Route path="/" element={<NaivePage />} />
             <Route path="/rabin" element={<RabinPage />} />
             <Route path="/kmp" element={<KmpPage />} />
+            <Route path="/boyer-moore" element={<BoyerMoorePage />} />
+            <Route path="/manacher" element={<ManacherPage />} />
 
           </Routes>
 
         </div>
 
-      </div>
+      </main>
 
+    </div>
+
+  )
+
+}
+
+export default function App(){
+
+  return(
+
+    <BrowserRouter>
+      <Layout/>
     </BrowserRouter>
 
   )
@@ -81,64 +111,70 @@ export default function App() {
 }
 
 const styles = {
-
-  page: {
-    background: "linear-gradient(135deg,#0f172a,#1e293b)",
-    minHeight: "100vh",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    fontFamily: "Segoe UI",
-    color: "white",
-    padding: "20px"
+  page:{
+    background:"linear-gradient(135deg,#0f172a,#1e293b)",
+    minHeight:"100vh",
+    width:"100%",
+    fontFamily:"Segoe UI",
+    color:"white",
+    display:"flex",
+    flexDirection:"column"
   },
 
-  header: {
-    textAlign: "center",
-    marginBottom: "20px",
-    padding: "10px"
+  header:{
+    position:"sticky",
+    top:0,
+    width:"100%",
+    background:"#020617",
+    borderBottom:"1px solid #334155",
+    zIndex:100
   },
 
-  title: {
-    fontSize: "clamp(24px,4vw,40px)",
-    marginBottom: "8px",
-    fontWeight: "bold"
+  headerContent:{
+    maxWidth:"1200px",
+    margin:"auto",
+    padding:"12px 20px",
+    display:"flex",
+    flexWrap:"wrap",
+    alignItems:"center",
+    justifyContent:"space-between"
   },
 
-  subtitle: {
-    color: "#cbd5f5",
-    fontSize: "clamp(14px,2vw,18px)"
+  title:{
+    fontSize:"clamp(18px,3vw,28px)",
+    fontWeight:"700"
   },
 
-  navBar: {
-    display: "flex",
-    gap: "15px",
-    marginBottom: "25px",
-    flexWrap: "wrap",
-    justifyContent: "center"
+  navBar:{
+    display:"flex",
+    gap:"10px",
+    flexWrap:"wrap"
   },
 
-  navButton: {
-    background: "#2563eb",
-    padding: "10px 20px",
-    borderRadius: "8px",
-    color: "white",
-    textDecoration: "none",
-    fontSize: "clamp(14px,2vw,16px)",
-    fontWeight: "500",
-    boxShadow: "0 4px 10px rgba(0,0,0,0.4)",
-    transition: "all 0.2s ease"
+  navButton:{
+    background:"#2563eb",
+    padding:"6px 14px",
+    borderRadius:"6px",
+    color:"white",
+    textDecoration:"none",
+    fontSize:"14px",
+    fontWeight:"500"
   },
 
-  active: {
-    background: "#22c55e"
+  active:{
+    background:"#22c55e"
   },
 
-  content: {
-    width: "100%",
-    maxWidth: "1200px",
-    display: "flex",
-    justifyContent: "center"
+  main:{
+    flex:1,
+    width:"100%",
+    display:"flex",
+    justifyContent:"center",
+    padding:"20px"
+  },
+
+  visualizerContainer:{
+    width:"100%",
+    maxWidth:"1200px"
   }
-
 };

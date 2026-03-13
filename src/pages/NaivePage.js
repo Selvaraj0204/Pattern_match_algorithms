@@ -11,6 +11,9 @@ export default function NaivePatternVisualizer() {
   const [showPopup, setShowPopup] = useState(false);
   const [foundIndex, setFoundIndex] = useState(null);
 
+  const boxSize = window.innerWidth < 600 ? 40 : 50;
+  const gap = 5;
+
   function generateSteps() {
 
     let s = [];
@@ -97,21 +100,27 @@ export default function NaivePatternVisualizer() {
           Naive Pattern Matching Visualizer
         </h2>
 
+        {/* INPUTS */}
+
         <div style={styles.inputRow}>
 
           <input
             value={text}
             onChange={e => setText(e.target.value.toUpperCase())}
             style={styles.input}
+            placeholder="Text"
           />
 
           <input
             value={pattern}
             onChange={e => setPattern(e.target.value.toUpperCase())}
             style={styles.input}
+            placeholder="Pattern"
           />
 
         </div>
+
+        {/* BUTTONS */}
 
         <div style={styles.buttonRow}>
 
@@ -129,7 +138,7 @@ export default function NaivePatternVisualizer() {
 
         </div>
 
-        {/* STEP MESSAGE */}
+        {/* MESSAGE */}
 
         <div style={styles.message}>
           {step.message || "Press Start"}
@@ -139,31 +148,42 @@ export default function NaivePatternVisualizer() {
 
         <div style={styles.label}>Text</div>
 
-        <div style={styles.row}>
+        <div style={styles.scrollContainer}>
 
-          {text.split("").map((c, i) => {
+          <div style={styles.row}>
 
-            let color = "#334155";
+            {text.split("").map((c, i) => {
 
-            // highlight window
-            if (i >= step.pos && i < step.pos + pattern.length) {
-              color = "#1e40af";
-            }
+              let color = "#334155";
 
-            // comparison highlight
-            if (i === step.pos + step.j) {
-              color = step.match ? "#22c55e" : "#ef4444";
-            }
+              if (i >= step.pos && i < step.pos + pattern.length) {
+                color = "#1e40af";
+              }
 
-            return (
+              if (i === step.pos + step.j) {
+                color = step.match ? "#22c55e" : "#ef4444";
+              }
 
-              <div style={{ ...styles.box, background: color }}>
-                {c}
-              </div>
+              return (
 
-            );
+                <div
+                  key={i}
+                  style={{
+                    ...styles.box,
+                    width: boxSize,
+                    height: boxSize,
+                    marginRight: gap,
+                    background: color
+                  }}
+                >
+                  {c}
+                </div>
 
-          })}
+              );
+
+            })}
+
+          </div>
 
         </div>
 
@@ -171,25 +191,43 @@ export default function NaivePatternVisualizer() {
 
         <div style={styles.label}>Pattern</div>
 
-        <div style={{ ...styles.row, marginLeft: (step.pos || 0) * 55 }}>
+        <div style={styles.scrollContainer}>
 
-          {pattern.split("").map((c, i) => {
+          <div
+            style={{
+              ...styles.row,
+              marginLeft: (step.pos || 0) * (boxSize + gap)
+            }}
+          >
 
-            let color = "#2563eb";
+            {pattern.split("").map((c, i) => {
 
-            if (i === step.j) {
-              color = step.match ? "#22c55e" : "#ef4444";
-            }
+              let color = "#2563eb";
 
-            return (
+              if (i === step.j) {
+                color = step.match ? "#22c55e" : "#ef4444";
+              }
 
-              <div style={{ ...styles.box, background: color }}>
-                {c}
-              </div>
+              return (
 
-            );
+                <div
+                  key={i}
+                  style={{
+                    ...styles.box,
+                    width: boxSize,
+                    height: boxSize,
+                    marginRight: gap,
+                    background: color
+                  }}
+                >
+                  {c}
+                </div>
 
-          })}
+              );
+
+            })}
+
+          </div>
 
         </div>
 
@@ -236,27 +274,30 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    fontFamily: "Segoe UI"
+    fontFamily: "Segoe UI",
+    padding: "15px"
   },
 
   card: {
     background: "#1e293b",
-    padding: "40px",
+    padding: "30px",
     borderRadius: "12px",
-    width: "900px",
+    width: "100%",
+    maxWidth: "1100px",
     boxShadow: "0px 10px 30px rgba(0,0,0,0.6)",
     color: "white"
   },
 
   title: {
     textAlign: "center",
-    marginBottom: "30px"
+    marginBottom: "25px"
   },
 
   inputRow: {
     display: "flex",
-    gap: "20px",
+    gap: "15px",
     justifyContent: "center",
+    flexWrap: "wrap",
     marginBottom: "20px"
   },
 
@@ -265,7 +306,8 @@ const styles = {
     fontSize: "16px",
     borderRadius: "6px",
     border: "none",
-    width: "200px"
+    width: "200px",
+    maxWidth: "100%"
   },
 
   buttonRow: {
@@ -297,20 +339,21 @@ const styles = {
     fontSize: "18px"
   },
 
+  scrollContainer: {
+    overflowX: "auto"
+  },
+
   row: {
     display: "flex",
     marginBottom: "20px"
   },
 
   box: {
-    width: "50px",
-    height: "50px",
     border: "2px solid #94a3b8",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    marginRight: "5px",
-    fontSize: "22px",
+    fontSize: "20px",
     borderRadius: "6px",
     background: "#334155",
     color: "white"
@@ -339,10 +382,11 @@ const styles = {
 
   popup: {
     background: "#1e293b",
-    padding: "30px",
+    padding: "25px",
     borderRadius: "12px",
     textAlign: "center",
-    width: "300px",
+    width: "90%",
+    maxWidth: "320px",
     color: "white"
   },
 
